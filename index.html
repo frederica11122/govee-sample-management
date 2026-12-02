@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOVEE 拍摄样机管理系统 Demo</title>
+<style>
+:root{--navy:#172d3b;--blue:#438ba5;--bg:#f4f7f9;--line:#e4e9ed;--muted:#71808a;--green:#21865b;--amber:#b77b23}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#20313b}
+button,input,select{font:inherit}button{border:0;border-radius:9px;padding:9px 13px;background:var(--navy);color:white;cursor:pointer}button.secondary{background:#edf1f4;color:#334651;border:1px solid var(--line)}button:disabled{opacity:.4;cursor:not-allowed}
+.app{max-width:1180px;margin:22px auto;background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 28px #1b34400d}
+header{background:var(--navy);color:white;padding:22px 26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:38px;height:38px;border-radius:10px;background:white;color:var(--navy);display:grid;place-items:center;font-size:21px;font-weight:800}.brand small{display:block;color:#b9ced8;letter-spacing:1px;font-size:10px}header h1{font-size:23px;margin:18px 0 4px}header p{color:#c1d1d9;margin:0;font-size:12px}
+nav{display:flex;gap:7px;flex-wrap:wrap;padding:12px 18px;background:#f0f3f5;border-bottom:1px solid var(--line)}nav button{background:transparent;color:#425560}nav button.active{background:var(--navy);color:white}
+main{padding:24px;min-height:550px}.muted{color:var(--muted)}.small{font-size:12px}.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}.pagehead h2{margin:0;font-size:22px}.pagehead p{margin:3px 0 0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card,.panel{border:1px solid var(--line);border-radius:13px;padding:16px;background:white}.metric{font-size:29px;font-weight:750;margin:5px 0}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.quick button{background:white;color:#263c48;border:1px solid var(--line);text-align:left;padding:16px}.quick b{display:block;margin:7px 0 3px}.barrow{display:grid;grid-template-columns:140px 1fr 28px;gap:12px;align-items:center;margin:12px 0}.bar{height:8px;background:#edf1f4;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+input,select{border:1px solid #dce3e8;border-radius:9px;padding:10px 11px;background:white;color:#263943;min-width:0;width:100%}label{display:block;font-size:12px;color:#60717b;margin:12px 0 5px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.toolbar>*{flex:1;min-width:145px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:#71808a;font-weight:600;background:#fafbfc}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+.tag{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;background:#edf1f4;color:#53636c}.tag.good{background:#e5f4ec;color:#20764e}.tag.info{background:#e6f1f6;color:#286b87}.tag.warn{background:#fff2dc;color:#946116}.tag.bad{background:#fce9e8;color:#a33f39}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.scanner{background:var(--navy);color:white;border-radius:14px;padding:22px;text-align:center}.scanner .scanicon{font-size:38px}.scanner p{color:#c6d7df}.scanner input{margin:8px 0}.result{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:16px}.resultrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.resultrow:last-child{border:0}.notice{padding:12px 14px;border-radius:10px;background:#edf6f1;color:#236c4b;margin:12px 0}.notice.warn{background:#fff5e5;color:#8c5c12}.filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.filters button{padding:7px 11px}.filters button.selected{background:var(--navy);color:white}.hidden{display:none!important}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+footer{padding:14px 24px;background:#f4f6f7;color:#7a8991;font-size:11px;display:flex;justify-content:space-between}
+@media(max-width:760px){.app{margin:0;border-radius:0}.cards{grid-template-columns:repeat(2,1fr)}.quick{grid-template-columns:repeat(2,1fr)}main{padding:16px}.two{grid-template-columns:1fr}.pagehead{align-items:flex-start;flex-direction:column}.barrow{grid-template-columns:110px 1fr 22px}header{padding:19px}.metric{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">G</div><div><strong>GOVEE</strong><small>SAMPLE MANAGEMENT SYSTEM</small></div></div><h1>拍摄样机管理系统</h1><p>统一管理 · SN 追踪 · 库存流转 · 项目协同</p></header>
+<nav id="nav">
+<button class="active" data-page="overview">工作台</button><button data-page="inventory">样机库存</button><button data-page="scan">扫码中心</button><button data-page="projects">项目申请</button><button data-page="suppliers">来源管理</button>
+</nav>
+<main id="main"></main>
+<footer><span>GOVEE SAMPLE SYSTEM · DEMO 1.0</span><span>交互原型 · 演示数据 · 本地浏览器运行</span></footer>
+</div>
+<script>
+const seed=[
+{sn:"GV202611001",name:"RGBIC LED Strip",model:"H6172",line:"Indoor",category:"LED Strip Lights",status:"可用",location:"深圳仓库",date:"2026-12-01"},
+{sn:"GV202611002",name:"RGBIC LED Strip",model:"H6172",line:"Indoor",category:"LED Strip Lights",status:"拍摄中",location:"制作方 A",date:"2026-11-28"},
+{sn:"GV202611003",name:"Outdoor Spotlights",model:"H7050",line:"Outdoor",category:"Spotlights",status:"可用",location:"上海仓库",date:"2026-11-29"},
+{sn:"GV202611004",name:"Smart Floor Lamp",model:"H6076",line:"Indoor",category:"Floor Lamps",status:"维修中",location:"深圳仓库",date:"2026-11-25"},
+{sn:"GV202611005",name:"Smart Air Purifier",model:"H7120",line:"Appliances",category:"Air Purifiers",status:"可用",location:"胡志明仓库",date:"2026-11-30"},
+{sn:"GV202611006",name:"Gaming Light Bars",model:"H6046",line:"Gaming",category:"Light Bars",status:"待检查",location:"上海仓库",date:"2026-12-01"},
+{sn:"GV202611007",name:"Outdoor String Lights",model:"H7020",line:"Outdoor",category:"String Lights",status:"可用",location:"深圳仓库",date:"2026-11-26"}
+];
+let items=JSON.parse(localStorage.getItem("goveeDemoItems")||"null")||seed;
+let page="overview",filter="全部",lineFilter="全部",search="",sn="",mode="入库",warehouse="深圳仓库",condition="外观完好",func="功能正常",notice="";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){localStorage.setItem("goveeDemoItems",JSON.stringify(items))}
+function tag(s){let c=s==="可用"?"good":s==="拍摄中"?"info":s==="已报废"?"bad":"warn";return `<span class="tag ${c}">${s}</span>`}
+function setPage(p){page=p;notice="";document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));render()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>setPage(b.dataset.page));
+function render(){
+const available=items.filter(x=>x.status==="可用").length,borrowed=items.filter(x=>x.status==="拍摄中").length,issue=items.filter(x=>["待检查","维修中","待处理"].includes(x.status)).length;
+if(page==="overview"){
+$("#main").innerHTML=`<div class="pagehead"><div><h2>工作台 Dashboard</h2><p>库存概览、待办事项与快捷操作</p></div><span class="tag good">DEMO WORKSPACE</span></div>
+<div class="cards"><div class="card"><div class="muted">样机登记总数</div><div class="metric">${items.length}</div><div class="small muted">台 · SN 独立记录</div></div><div class="card"><div class="muted">当前可用库存</div><div class="metric" style="color:#21865b">${available}</div><div class="small muted">台 · 可申请使用</div></div><div class="card"><div class="muted">拍摄使用中</div><div class="metric" style="color:#3986a6">${borrowed}</div><div class="small muted">台 · 尚未回收</div></div><div class="card"><div class="muted">异常 / 待检查</div><div class="metric" style="color:#b77b23">${issue}</div><div class="small muted">台 · 需要跟进</div></div></div>
+<div class="quick"><button onclick="setPage('scan')">▦<b>扫码入库 / 出库</b><span class="small muted">扫描 SN 快速处理</span></button><button onclick="setPage('projects')">＋<b>新建项目申请</b><span class="small muted">需求与库存匹配</span></button><button onclick="setPage('inventory');filter='待检查';render()">!<b>异常样机</b><span class="small muted">检查维修及异常状态</span></button><button onclick="setPage('suppliers')">⇄<b>外部样机来源</b><span class="small muted">申请及物流跟踪</span></button></div>
+<div class="panel"><h3>产品产线库存</h3>${["Outdoor","Indoor","Gaming","Appliances","Accessories"].map(l=>{let n=items.filter(x=>x.line===l).length;return `<div class="barrow"><span>${l}</span><div class="bar"><i style="width:${n/Math.max(items.length,1)*100}%"></i></div><b>${n}</b></div>`}).join("")}</div>
+<div class="panel" style="margin-top:14px"><h3>最近样机动态</h3>${items.slice(0,4).map(x=>`<div class="resultrow"><span><b>${x.model}</b><br><small class="muted">${x.sn}</small></span>${tag(x.status)}</div>`).join("")}</div>`;
+}
+if(page==="inventory"){
+let list=items.filter(x=>(filter==="全部"||x.status===filter)&&(lineFilter==="全部"||x.line===lineFilter)&&(!search||[x.sn,x.model,x.name,x.location].join(" ").toLowerCase().includes(search.toLowerCase())));
+$("#main").innerHTML=`<div class="pagehead"><div><h2>样机库存</h2><p>以 SN 为唯一识别码 · 实物级库存清单</p></div><button onclick="setPage('scan')">▦ 扫码操作</button></div>
+<div class="toolbar"><input id="search" placeholder="搜索 SN / 型号 / 产品 / 位置" value="${esc(search)}"><select id="lineFilter">${["全部","Outdoor","Indoor","Gaming","Appliances","Accessories"].map(x=>`<option ${lineFilter===x?"selected":""}>${x}</option>`).join("")}</select></div>
+<div class="filters">${["全部","可用","拍摄中","待检查","维修中","待处理","已报废"].map(x=>`<button class="${filter===x?"selected":"secondary"}" onclick="filter='${x}';render()">${x}</button>`).join("")}</div>
+<p class="small muted">显示 ${list.length} 条记录</p><div class="tablewrap"><table><thead><tr><th>SN</th><th>产品 / 型号</th><th>产线</th><th>状态</th><th>当前位置</th><th>入库日期</th><th>操作</th></tr></thead><tbody>${list.map(x=>`<tr><td><b>${x.sn}</b></td><td>${x.name}<br><small class="muted">${x.model} · ${x.category}</small></td><td>${x.line}</td><td>${tag(x.status)}</td><td>${x.location}</td><td>${x.date}</td><td><button class="secondary" onclick="sn='${x.sn}';mode='${x.status==='可用'?'出库':'入库'}';setPage('scan')">处理</button></td></tr>`).join("")||'<tr><td colspan="7">暂无符合条件的样机</td></tr>'}</tbody></table></div>`;
+$("#search").oninput=e=>{search=e.target.value;const pos=e.target.selectionStart;render();$("#search").focus();$("#search").setSelectionRange(pos,pos)};$("#lineFilter").onchange=e=>{lineFilter=e.target.value;render()};
+}
+if(page==="scan"){
+let x=items.find(i=>i.sn===sn.trim());
+$("#main").innerHTML=`<div class="pagehead"><div><h2>扫码中心</h2><p>演示版以输入 SN 模拟手机摄像头扫描</p></div><span class="tag info">SN SCANNER</span></div>
+<div class="filters"><button class="${mode==='入库'?'selected':'secondary'}" onclick="mode='入库';render()">入库 / 回收</button><button class="${mode==='出库'?'selected':'secondary'}" onclick="mode='出库';render()">出库 / 借出</button><button class="${mode==='盘点'?'selected':'secondary'}" onclick="mode='盘点';render()">盘点</button></div>
+<div class="two"><div class="scanner"><div class="scanicon">▦</div><h3>扫描产品 SN</h3><p>输入演示 SN，模拟条码识别</p><input id="sninput" placeholder="例如 GV202611001" value="${esc(sn)}"><p class="small">GV202611001 至 GV202611007</p></div><div class="panel"><label>操作仓库 / 地点</label><select id="warehouse">${["深圳仓库","上海仓库","胡志明仓库","美国办公室"].map(w=>`<option ${warehouse===w?"selected":""}>${w}</option>`).join("")}</select><label>外观检查</label><select id="condition"><option>外观完好</option><option>轻微瑕疵</option><option>严重损坏</option></select><label>功能检查</label><select id="func"><option>功能正常</option><option>部分异常</option><option>无法使用</option></select></div></div>
+${x?`<div class="result"><div class="resultrow"><b>识别成功 · ${x.name}</b>${tag(x.status)}</div>${[['SN',x.sn],['型号',x.model],['产线 / 类别',x.line+' / '+x.category],['当前位置',x.location]].map(a=>`<div class="resultrow"><span class="muted">${a[0]}</span><b>${a[1]}</b></div>`).join("")}
+${(mode==='出库'&&x.status!=='可用')?'<div class="notice warn">当前不是可用状态，不能重复出库。</div>':''}
+${(mode==='入库'&&x.status==='可用'&&x.location===warehouse)?'<div class="notice warn">该样机已在目标仓库，不能重复入库。</div>':''}
+<div class="actions"><button id="confirm" ${(mode==='出库'&&x.status!=='可用')||(mode==='入库'&&x.status==='可用'&&x.location===warehouse)?'disabled':''}>${mode==='盘点'?'确认盘点':mode==='出库'?'确认出库':'确认入库 / 调拨'}</button><button class="secondary" id="clear">清空</button></div></div>`:sn?`<div class="notice warn">未找到该 SN。请核对编号，或先建立产品档案。</div>`:''}
+${notice?`<div class="notice">${esc(notice)}</div>`:''}`;
+$("#sninput").oninput=e=>{sn=e.target.value;render()};$("#warehouse").onchange=e=>warehouse=e.target.value;$("#condition").value=condition;$("#condition").onchange=e=>condition=e.target.value;$("#func").value=func;$("#func").onchange=e=>func=e.target.value;
+if(x){$("#confirm").onclick=()=>{if(mode==='盘点'){notice='盘点完成：'+x.sn}else{let status=mode==='出库'?'拍摄中':condition==='严重损坏'||func==='无法使用'?'待处理':condition==='轻微瑕疵'||func==='部分异常'?'待检查':'可用';items=items.map(i=>i.sn===x.sn?{...i,status,location:mode==='出库'?'制作方（项目借出）':warehouse}:i);save();notice=(mode==='出库'?'出库成功：':'入库 / 调拨成功：')+x.sn+' · '+status}sn='';render()};$("#clear").onclick=()=>{sn='';notice='';render()}}
+}
+if(page==="projects"){
+let model=$("#model")?.value||"H6172",qty=$("#qty")?.value||"10";let avail=items.filter(x=>x.model===model&&x.status==="可用").length;
+$("#main").innerHTML=`<div class="pagehead"><div><h2>项目与样机申请</h2><p>先查询可用库存，再计算外部补充需求</p></div></div><div class="panel"><label>项目名称</label><input id="project" value="Winter Campaign 2026"><label>所需产品型号</label><select id="model">${["H6172","H7050","H6046","H6076","H7120"].map(m=>`<option>${m}</option>`).join("")}</select><label>项目需求数量</label><input id="qty" type="number" min="1" value="10"><label>外部样机来源</label><select id="vendor"><option>待选择</option><option>深圳样机供应商</option><option>上海样机供应商</option><option>其他合作方</option></select><div class="result"><div class="resultrow"><span class="muted">当前可用库存</span><b id="avail">${avail} 台</b></div><div class="resultrow"><span class="muted">需要外部补充</span><b id="shortage" style="color:#b77b23">${Math.max(0,10-avail)} 台</b></div></div><div class="actions"><button id="createReq">生成样机需求</button></div><div id="projectNotice"></div></div>`;
+function calc(){let m=$("#model").value,q=Math.max(0,Number($("#qty").value)||0),a=items.filter(x=>x.model===m&&x.status==="可用").length;$("#avail").textContent=a+" 台";$("#shortage").textContent=Math.max(0,q-a)+" 台"}
+$("#model").onchange=calc;$("#qty").oninput=calc;$("#createReq").onclick=()=>{$("#projectNotice").innerHTML='<div class="notice">需求已生成（演示）：'+esc($("#project").value)+' · '+$("#model").value+' · 需求 '+$("#qty").value+' 台 · 外部补充 '+$("#shortage").textContent+'</div>'};
+}
+if(page==="suppliers"){
+$("#main").innerHTML=`<div class="pagehead"><div><h2>样机来源管理</h2><p>品牌仓库优先 · 外部合作方补充</p></div></div><div class="cards"><div class="card"><div class="muted">品牌内部仓库</div><h3>优先调拨</h3><span class="tag good">内部库存</span></div><div class="card"><div class="muted">深圳样机供应商</div><h3>合作中</h3><span class="tag good">外部来源</span></div><div class="card"><div class="muted">上海样机供应商</div><h3>合作中</h3><span class="tag good">外部来源</span></div><div class="card"><div class="muted">其他合作方</div><h3>待确认</h3><span class="tag">外部来源</span></div></div><div class="panel" style="margin-top:16px"><h3>外部申请记录</h3><div class="resultrow"><b>H6172 · Winter Campaign 2026</b>${tag("待发货")}</div><div class="resultrow"><span class="muted">申请数量</span><b>4 台</b></div><div class="resultrow"><span class="muted">来源</span><b>深圳样机供应商</b></div><div class="resultrow"><span class="muted">物流单号 / 预计到货</span><b>待填写</b></div></div><div class="panel" style="margin-top:14px"><h3>正式版本建议记录</h3><p class="muted">供应商名称、联系人、联系方式、发货地址、申请日期、实际发货日期、物流单号、预计到货日期、实际签收日期及历史提供记录。</p></div>`;
+}
+}
+render();
+</script>
+</body>
+</html>
